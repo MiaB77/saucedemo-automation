@@ -3,6 +3,7 @@ from selenium import webdriver
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
+from config import IMPLICIT_WAIT
 
 
 @pytest.fixture()
@@ -20,6 +21,6 @@ def driver():
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=options)
     driver.maximize_window()
-    driver.implicitly_wait(10)
+    driver.implicitly_wait(IMPLICIT_WAIT)
     yield driver
     driver.quit()
