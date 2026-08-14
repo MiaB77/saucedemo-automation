@@ -13,7 +13,7 @@ class LoginPage(BasePage):
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
 
     def open(self):
-        super().open(self.URL)
+        super().navigate_to(self.URL)
 
     def enter_username(self, username):
         self.type(self.USERNAME_INPUT, username)
