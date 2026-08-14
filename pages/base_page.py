@@ -12,6 +12,10 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, EXPLICIT_WAIT)
 
+    def open(self, url):
+        logger.info(f"Navigating to: {url}")
+        self.driver.get(url)
+        
     def find(self, locator):
         logger.info(f"Finding element: {locator}")
         return self.wait.until(EC.presence_of_element_located(locator))
